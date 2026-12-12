@@ -30,6 +30,7 @@ jobs:
             --build-arg FAKEGIT_GO_SEMVER=${{ github.ref_name }}-$(git rev-parse --short HEAD) \
             --build-arg FAKEGIT_GO_REVISION=$(git rev-parse HEAD) \
             --build-arg FAKEGIT_GO_TIMESTAMP=$(git show -s --format=%ct HEAD) \
+            --provenance=false --sbom=false \
             -t ghcr.io/blu3id/mox:${{ github.ref_name }} \
             -t ghcr.io/blu3id/mox:${{ github.ref_name }}-$(git rev-parse --short HEAD) \
             .
